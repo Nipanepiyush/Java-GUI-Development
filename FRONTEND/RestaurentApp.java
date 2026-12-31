@@ -1,9 +1,21 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.Swing;
+
+/**
+ *
+ * @author piyus
+ */
 import javax.swing.*;
 import java.awt.event.*;
 import java.awt.*;
 
-public class RestaurentApp {
+public class Resturant extends WindowAdapter {
 
+    int grandTotal = 0;
     JFrame frm;
     JLabel heading1, subheading, heading2, heading4;
     JLabel h1, h2, h3, h4, h5, h6;
@@ -19,10 +31,13 @@ public class RestaurentApp {
     JButton order, print, clear, pay;
     JLabel footer;
 
-    public RestaurentApp() {
+    public Resturant() {
 
         frm = new JFrame("RESTURANT APPLICATION");
         frm.getContentPane().setBackground(Color.WHITE);
+        frm.setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
+
+        JOptionPane.showMessageDialog(frm, "Welcome to Foodify! Order Now", "Restaurent App", JOptionPane.INFORMATION_MESSAGE);
 
         heading1 = new JLabel("WELCOME TO FOODIFY!");
         heading1.setBounds(20, 10, 400, 50);
@@ -269,7 +284,7 @@ public class RestaurentApp {
 
         orderbox = new JTextArea();
         orderbox.setBounds(720, 240, 400, 350);
-        orderbox.setFont(new Font("Poppins", Font.BOLD, 20));
+        orderbox.setFont(new Font("Poppins", Font.PLAIN, 18));
 
         order = new JButton("ORDER");
         order.setBounds(730, 600, 150, 40);
@@ -277,24 +292,99 @@ public class RestaurentApp {
         order.setBackground(Color.decode("#E85C0D"));
         order.setForeground(Color.white);
 
+        order.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                if (orderbox.getText().isEmpty()) {
+                    return;
+                } else {
+                    JOptionPane.showMessageDialog(frm, "You Food is Order Succesfully", "Foodify", JOptionPane.INFORMATION_MESSAGE);
+                }
+
+            }
+        });
+        
+
         pay = new JButton("PAY");
         pay.setBounds(950, 600, 150, 40);
         pay.setFont(new Font("Poppins", Font.PLAIN, 18));
         pay.setForeground(Color.white);
         pay.setBackground(Color.decode("#1F2937"));
+        
+        pay.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                if (orderbox.getText().isEmpty()) {
+                    return;
+                } else {
+                    JOptionPane.showMessageDialog(frm, "Payment is Successfully Done!", "Foodify", JOptionPane.INFORMATION_MESSAGE);
+                }
+
+            }
+        });
 
         clear = new JButton("CLEAR");
         clear.setBounds(730, 650, 150, 40);
         clear.setFont(new Font("Poppins", Font.PLAIN, 18));
         clear.setForeground(Color.white);
         clear.setBackground(Color.decode("#DC2626"));
+        
+            clear.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+               orderbox.setText("");
+
+            }
+        });
 
         print = new JButton("PRINT");
         print.setBounds(950, 650, 150, 40);
         print.setFont(new Font("Poppins", Font.PLAIN, 18));
         print.setForeground(Color.white);
         print.setBackground(Color.decode("#4B5563"));
+        
+            print.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+    
 
+            }
+        });
+
+        add1.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                String qtyInput = JOptionPane.showInputDialog(frm, "Enter Pizza Quantity:", "Quantity", JOptionPane.QUESTION_MESSAGE);
+
+                if (qtyInput == null) {
+                    JOptionPane.showMessageDialog(frm, "Enter the Quantity", "Quantity", JOptionPane.ERROR_MESSAGE);
+
+                }
+                try {
+                    int qty = Integer.parseInt(qtyInput.trim());
+                    if (qty <= 0) {
+                        JOptionPane.showMessageDialog(frm, "Please enter quantity greater than 0!", "Invalid Quantity", JOptionPane.WARNING_MESSAGE);
+                        return;
+                    }
+
+                    int price = 400;
+                    int itemTotal = price * qty;
+                    grandTotal += itemTotal;
+                    orderbox.append("\n\t || FOODYFY BILL || \t\n");
+                    orderbox.append("========================================");
+                    orderbox.append("\n Date: 15/01/2027\t    Bill No: 2321\n");
+                    orderbox.append("========================================");
+                    orderbox.append("\n  Item\tQty\tAmt\tTotal\n");
+                    orderbox.append("\t         --------------\t");
+                    orderbox.append("\n  Pizza\t" + qty + "\t400\t" + itemTotal + "\n");
+
+                } catch (NumberFormatException ex) {
+                    JOptionPane.showMessageDialog(frm, "Please enter a valid number!", "Error", JOptionPane.ERROR_MESSAGE);
+                }
+            }
+        });
+
+        frm.addWindowListener(this);
         frm.add(heading1);
         frm.add(subheading);
         frm.add(search);
@@ -357,7 +447,16 @@ public class RestaurentApp {
     }
 
     public static void main(String[] args) {
-        new RestaurentApp();
+        new Resturant();
+    }
+
+    @Override
+    public void windowClosing(WindowEvent e) {
+        int i = JOptionPane.showConfirmDialog(frm, "Do You Want to Close?", "Restaurent App", JOptionPane.CLOSED_OPTION);
+        if (i == JOptionPane.YES_OPTION) {
+            frm.dispose();
+        }
+
     }
 
 }
