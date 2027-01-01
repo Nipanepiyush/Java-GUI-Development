@@ -1,4 +1,6 @@
 import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 
@@ -15,7 +17,6 @@ public class StringUtiliy {
     Panel Box1;
     TextArea Output;
     Label lbl;
-    TextArea txt;
     Button Toggle;
     Button Count;
     Button Reverse;
@@ -98,7 +99,7 @@ public class StringUtiliy {
         CharacterFrq.setFont(new Font("Poopins", Font.PLAIN, 18));
 
         ASCII = new Button("ASCII Finder");
-     ASCII.setBounds(500, 650, 180, 50);
+        ASCII.setBounds(500, 650, 180, 50);
         ASCII.setFont(new Font("Poopins", Font.PLAIN, 18));
 
         Vowels = new Button("Vowals/Consonants");
@@ -142,6 +143,75 @@ public class StringUtiliy {
             @Override
             public void windowClosing(WindowEvent e) {
                 frm.dispose();
+            }
+        });
+
+        Toggle.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+
+                String str = Input.getText();
+                String result = "";
+
+                if (str.trim().isEmpty()) {
+                    result = "Please enter some text.";
+                } else if (str.equals(str.toUpperCase())) {
+                    result = str.toLowerCase();
+                } else if (str.equals(str.toLowerCase())) {
+                    result = str.toUpperCase();
+                }
+                Output.setText(result);
+            }
+        });
+
+        Reverse.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                String str = Input.getText();
+                String result = "";
+
+                if (str.trim().isEmpty()) {
+                    result = "Please enter some text.";
+                } else {
+                    result = new StringBuilder(str).reverse().toString();
+                }
+                Output.setText(result);
+            }
+
+        });
+
+        Length.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                String str = Input.getText();
+                String result = "";
+
+                if (str.trim().isEmpty()) {
+                    result = "Please enter some text.";
+                } else {
+                    result = String.valueOf(str.length());
+                    result = "String Length: " + result;
+                }
+
+                Output.setText(result);
+            }
+        });
+
+        Count.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                String str = Input.getText();
+                String result = "";
+
+                if (str.trim().isEmpty()) {
+                    result = "Please enter some text.";
+                } else {
+                    int charCount = str.length();
+                    int wordCount = str.trim().split("\\s+").length;
+
+                    result = "Characters: " + charCount + "\n" + "Words: " + wordCount;
+                }
+                Output.setText(result);
             }
         });
 
