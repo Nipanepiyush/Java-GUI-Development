@@ -1,21 +1,15 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
-package com.Swing;
-
-/**
- *
- * @author piyus
- */
 import javax.swing.*;
 import java.awt.event.*;
 import java.awt.*;
+import java.text.DateFormat;
+import java.text.SimpleDateFormat;
+import java.util.Calendar;
+import java.util.Random;
 
 public class Resturant extends WindowAdapter {
 
-    int grandTotal = 0;
+    double gtotal = 0;
+    int pqty, nqty, tqty, cqty, coqty, bqty;
     JFrame frm;
     JLabel heading1, subheading, heading2, heading4;
     JLabel h1, h2, h3, h4, h5, h6;
@@ -37,7 +31,8 @@ public class Resturant extends WindowAdapter {
         frm.getContentPane().setBackground(Color.WHITE);
         frm.setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
 
-        JOptionPane.showMessageDialog(frm, "Welcome to Foodify! Order Now", "Restaurent App", JOptionPane.INFORMATION_MESSAGE);
+        JOptionPane.showMessageDialog(frm, "Welcome to Foodify! Order Now", "Restaurent App",
+                JOptionPane.INFORMATION_MESSAGE);
 
         heading1 = new JLabel("WELCOME TO FOODIFY!");
         heading1.setBounds(20, 10, 400, 50);
@@ -47,7 +42,7 @@ public class Resturant extends WindowAdapter {
         subheading.setBounds(20, 30, 400, 50);
         subheading.setFont(new Font("Arial", Font.PLAIN, 14));
 
-        search = new JTextField("Search.....");
+        search = new JTextField("Search....");
         search.setBounds(400, 20, 300, 40);
         search.setFont(new Font("Arial", Font.PLAIN, 14));
 
@@ -88,21 +83,25 @@ public class Resturant extends WindowAdapter {
         pizza.setBounds(140, 170, 100, 30);
         pizza.setBackground(Color.decode("#EA580C"));
         pizza.setForeground(Color.white);
+        pizza.setCursor(new Cursor(Cursor.HAND_CURSOR));
 
         burger = new JButton("Burger");
         burger.setBounds(250, 170, 100, 30);
         burger.setBackground(Color.decode("#EA580C"));
         burger.setForeground(Color.white);
+        burger.setCursor(new Cursor(Cursor.HAND_CURSOR));
 
         drinks = new JButton("Drinks");
         drinks.setBounds(360, 170, 100, 30);
         drinks.setBackground(Color.decode("#EA580C"));
         drinks.setForeground(Color.white);
+        drinks.setCursor(new Cursor(Cursor.HAND_CURSOR));
 
         snacks = new JButton("Snacks");
         snacks.setBounds(470, 170, 100, 30);
         snacks.setBackground(Color.decode("#EA580C"));
         snacks.setForeground(Color.white);
+        snacks.setCursor(new Cursor(Cursor.HAND_CURSOR));
 
         box1 = new JPanel();
         box1.setBounds(30, 240, 200, 200);
@@ -132,6 +131,7 @@ public class Resturant extends WindowAdapter {
         add1.setBounds(150, 410, 70, 20);
         add1.setFont(new Font("Poppins", Font.BOLD, 14));
         add1.setForeground(Color.decode("#E85C0D"));
+        add1.setCursor(new Cursor(Cursor.HAND_CURSOR));
 
         box2 = new JPanel();
         box2.setBounds(250, 240, 200, 200);
@@ -161,6 +161,7 @@ public class Resturant extends WindowAdapter {
         add2.setBounds(370, 410, 70, 20);
         add2.setFont(new Font("Poppins", Font.BOLD, 14));
         add2.setForeground(Color.decode("#E85C0D"));
+        add2.setCursor(new Cursor(Cursor.HAND_CURSOR));
 
         box3 = new JPanel();
         box3.setBounds(470, 240, 200, 200);
@@ -190,6 +191,7 @@ public class Resturant extends WindowAdapter {
         add3.setBounds(590, 410, 70, 20);
         add3.setFont(new Font("Poppins", Font.BOLD, 14));
         add3.setForeground(Color.decode("#E85C0D"));
+        add3.setCursor(new Cursor(Cursor.HAND_CURSOR));
 
         box4 = new JPanel();
         box4.setBounds(30, 470, 200, 200);
@@ -219,6 +221,7 @@ public class Resturant extends WindowAdapter {
         add4.setBounds(150, 640, 70, 20);
         add4.setFont(new Font("Poppins", Font.BOLD, 14));
         add4.setForeground(Color.decode("#E85C0D"));
+        add4.setCursor(new Cursor(Cursor.HAND_CURSOR));
 
         box5 = new JPanel();
         box5.setBounds(250, 470, 200, 200);
@@ -248,6 +251,7 @@ public class Resturant extends WindowAdapter {
         add5.setBounds(370, 640, 70, 20);
         add5.setFont(new Font("Poppins", Font.BOLD, 14));
         add5.setForeground(Color.decode("#E85C0D"));
+        add5.setCursor(new Cursor(Cursor.HAND_CURSOR));
 
         box6 = new JPanel();
         box6.setBounds(470, 470, 200, 200);
@@ -277,6 +281,7 @@ public class Resturant extends WindowAdapter {
         add6.setBounds(590, 640, 70, 20);
         add6.setFont(new Font("Poppins", Font.BOLD, 14));
         add6.setForeground(Color.decode("#E85C0D"));
+        add6.setCursor(new Cursor(Cursor.HAND_CURSOR));
 
         heading4 = new JLabel("YOUR ORDER");
         heading4.setBounds(730, 180, 400, 50);
@@ -291,6 +296,7 @@ public class Resturant extends WindowAdapter {
         order.setFont(new Font("Poppins", Font.PLAIN, 18));
         order.setBackground(Color.decode("#E85C0D"));
         order.setForeground(Color.white);
+        order.setCursor(new Cursor(Cursor.HAND_CURSOR));
 
         order.addActionListener(new ActionListener() {
             @Override
@@ -298,28 +304,27 @@ public class Resturant extends WindowAdapter {
                 if (orderbox.getText().isEmpty()) {
                     return;
                 } else {
-                    JOptionPane.showMessageDialog(frm, "You Food is Order Succesfully", "Foodify", JOptionPane.INFORMATION_MESSAGE);
+                    JOptionPane.showMessageDialog(frm, "You Food is Order Succesfully", "Foodify",
+                            JOptionPane.INFORMATION_MESSAGE);
                 }
 
             }
         });
-        
 
         pay = new JButton("PAY");
         pay.setBounds(950, 600, 150, 40);
         pay.setFont(new Font("Poppins", Font.PLAIN, 18));
         pay.setForeground(Color.white);
         pay.setBackground(Color.decode("#1F2937"));
-        
+        pay.setCursor(new Cursor(Cursor.HAND_CURSOR));
+
         pay.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                if (orderbox.getText().isEmpty()) {
-                    return;
-                } else {
-                    JOptionPane.showMessageDialog(frm, "Payment is Successfully Done!", "Foodify", JOptionPane.INFORMATION_MESSAGE);
-                }
-
+                JOptionPane.showInputDialog(frm, "ENTER YOUR PAYMENT:", "BILL SYSTEM", JOptionPane.QUESTION_MESSAGE);
+                int amt = 0;
+                if (amt == gtotal)
+                    ;
             }
         });
 
@@ -328,11 +333,12 @@ public class Resturant extends WindowAdapter {
         clear.setFont(new Font("Poppins", Font.PLAIN, 18));
         clear.setForeground(Color.white);
         clear.setBackground(Color.decode("#DC2626"));
-        
-            clear.addActionListener(new ActionListener() {
+        clear.setCursor(new Cursor(Cursor.HAND_CURSOR));
+
+        clear.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-               orderbox.setText("");
+                orderbox.setText("");
 
             }
         });
@@ -342,11 +348,16 @@ public class Resturant extends WindowAdapter {
         print.setFont(new Font("Poppins", Font.PLAIN, 18));
         print.setForeground(Color.white);
         print.setBackground(Color.decode("#4B5563"));
-        
-            print.addActionListener(new ActionListener() {
+        print.setCursor(new Cursor(Cursor.HAND_CURSOR));
+
+        print.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-    
+                try {
+                    orderbox.print();
+                } catch (Exception ex) {
+                    System.out.println(ex);
+                }
 
             }
         });
@@ -354,33 +365,157 @@ public class Resturant extends WindowAdapter {
         add1.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                String qtyInput = JOptionPane.showInputDialog(frm, "Enter Pizza Quantity:", "Quantity", JOptionPane.QUESTION_MESSAGE);
-
-                if (qtyInput == null) {
-                    JOptionPane.showMessageDialog(frm, "Enter the Quantity", "Quantity", JOptionPane.ERROR_MESSAGE);
-
-                }
+                pqty = Integer.parseInt(JOptionPane.showInputDialog(frm, "Enter Pizza Quantity:", "Quantity",
+                        JOptionPane.QUESTION_MESSAGE));
                 try {
-                    int qty = Integer.parseInt(qtyInput.trim());
-                    if (qty <= 0) {
-                        JOptionPane.showMessageDialog(frm, "Please enter quantity greater than 0!", "Invalid Quantity", JOptionPane.WARNING_MESSAGE);
-                        return;
+                    if (pqty <= 0) {
+                        JOptionPane.showMessageDialog(frm, "Please Enter Valid Number", "Error",
+                                JOptionPane.ERROR_MESSAGE);
                     }
-
-                    int price = 400;
-                    int itemTotal = price * qty;
-                    grandTotal += itemTotal;
-                    orderbox.append("\n\t || FOODYFY BILL || \t\n");
-                    orderbox.append("========================================");
-                    orderbox.append("\n Date: 15/01/2027\t    Bill No: 2321\n");
-                    orderbox.append("========================================");
-                    orderbox.append("\n  Item\tQty\tAmt\tTotal\n");
-                    orderbox.append("\t         --------------\t");
-                    orderbox.append("\n  Pizza\t" + qty + "\t400\t" + itemTotal + "\n");
-
-                } catch (NumberFormatException ex) {
-                    JOptionPane.showMessageDialog(frm, "Please enter a valid number!", "Error", JOptionPane.ERROR_MESSAGE);
+                } catch (Exception ex) {
+                    System.out.println(ex);
                 }
+            }
+        });
+
+        add2.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                bqty = Integer.parseInt(JOptionPane.showInputDialog(frm, "Enter Burger Quantity:", "Quantity",
+                        JOptionPane.QUESTION_MESSAGE));
+                try {
+                    if (bqty <= 0) {
+                        JOptionPane.showMessageDialog(frm, "Please Enter Valid Number", "Error",
+                                JOptionPane.ERROR_MESSAGE);
+                    }
+                } catch (Exception ex) {
+                    System.out.println(ex);
+                }
+            }
+        });
+
+        add3.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                tqty = Integer.parseInt(JOptionPane.showInputDialog(frm, "Enter Tea Quantity:", "Quantity",
+                        JOptionPane.QUESTION_MESSAGE));
+                try {
+                    if (tqty <= 0) {
+                        JOptionPane.showMessageDialog(frm, "Please Enter Valid Number", "Error",
+                                JOptionPane.ERROR_MESSAGE);
+                    }
+                } catch (Exception ex) {
+                    System.out.println(ex);
+                }
+            }
+        });
+
+        add4.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                nqty = Integer.parseInt(JOptionPane.showInputDialog(frm, "Enter Noodles Quantity:", "Quantity",
+                        JOptionPane.QUESTION_MESSAGE));
+                try {
+                    if (nqty <= 0) {
+                        JOptionPane.showMessageDialog(frm, "Please Enter Valid Number", "Error",
+                                JOptionPane.ERROR_MESSAGE);
+                    }
+                } catch (Exception ex) {
+                    System.out.println(ex);
+                }
+            }
+        });
+
+        add5.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                cqty = Integer.parseInt(JOptionPane.showInputDialog(frm, "Enter Chips Quantity:", "Quantity",
+                        JOptionPane.QUESTION_MESSAGE));
+                try {
+                    if (cqty <= 0) {
+                        JOptionPane.showMessageDialog(frm, "Please Enter Valid Number", "Error",
+                                JOptionPane.ERROR_MESSAGE);
+                    }
+                } catch (Exception ex) {
+                    System.out.println(ex);
+                }
+            }
+        });
+
+        add6.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                coqty = Integer.parseInt(JOptionPane.showInputDialog(frm, "Enter Coffee Quantity:", "Quantity",
+                        JOptionPane.QUESTION_MESSAGE));
+                try {
+                    if (coqty <= 0) {
+                        JOptionPane.showMessageDialog(frm, "Please Enter Valid Number", "Error",
+                                JOptionPane.ERROR_MESSAGE);
+                    }
+                } catch (Exception ex) {
+                    System.out.println(ex);
+                }
+            }
+        });
+
+        order.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+
+                String bill = "";
+
+                Calendar cal = Calendar.getInstance();
+
+                java.util.Date date = cal.getTime();
+                DateFormat formatter = new SimpleDateFormat("dd/mm/yyyy");
+                String todayDate = formatter.format(date);
+
+                Random rm = new Random();
+                int r1 = rm.nextInt(89999) + 100000;
+
+                orderbox.append("\n\t || FOODIFY! BILL || \t\n");
+                orderbox.append("============================================================");
+                orderbox.append("\n Date: " + todayDate + "\t Bill No: " + r1 + "\n");
+                orderbox.append("============================================================");
+                orderbox.append("\n  Item\tQty\tAmt\tTotal");
+
+                if (pqty != 0) {
+                    int total = 400 * pqty;
+                    orderbox.append("\n  Pizza\t" + pqty + "\t400\t" + total + "\n");
+                    gtotal += total;
+                }
+
+                if (bqty != 0) {
+                    int total = 100 * bqty;
+                    orderbox.append("\n  Burger\t" + bqty + "\t100\t" + total + "\n");
+                    gtotal += total;
+                }
+
+                if (tqty != 0) {
+                    int total = 10 * tqty;
+                    orderbox.append("\n  Tea\t" + tqty + "\t10\t" + total + "\n");
+                    gtotal += total;
+                }
+
+                if (nqty != 0) {
+                    int total = 150 * nqty;
+                    orderbox.append("\n  Noodles\t" + nqty + "\t150\t" + total + "\n");
+                    gtotal += total;
+                }
+
+                if (cqty != 0) {
+                    int total = 50 * cqty;
+                    orderbox.append("\n  Chips\t" + cqty + "\t50\t" + total + "\n");
+                    gtotal += total;
+                }
+
+                if (coqty != 0) {
+                    int total = 50 * coqty;
+                    orderbox.append("\n  Coffee\t" + coqty + "\t50\t" + total + "\n");
+                    gtotal += total;
+                }
+                orderbox.append("\t         --------------\t\n");
+                orderbox.append("\t Total Bill: Rs. " + gtotal);
             }
         });
 
@@ -452,7 +587,8 @@ public class Resturant extends WindowAdapter {
 
     @Override
     public void windowClosing(WindowEvent e) {
-        int i = JOptionPane.showConfirmDialog(frm, "Do You Want to Close?", "Restaurent App", JOptionPane.CLOSED_OPTION);
+        int i = JOptionPane.showConfirmDialog(frm, "Do You Want to Close?", "Restaurent App",
+                JOptionPane.CLOSED_OPTION);
         if (i == JOptionPane.YES_OPTION) {
             frm.dispose();
         }
